@@ -1,0 +1,540 @@
+/* 
+  ==========================================
+  Variables & Theming
+  ==========================================
+*/
+:root {
+    --transition: all 0.3s ease-in-out;
+    --border-radius: 1rem;
+}
+
+body.dark-theme {
+    --bg-main: #0a0e17; /* Very dark blue/charcoal */
+    --bg-secondary: #111827;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent: #06b6d4; /* Cyan accent */
+    --accent-hover: #0891b2;
+    --glass-bg: rgba(17, 24, 39, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+body.light-theme {
+    --bg-main: #f9fafb;
+    --bg-secondary: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --accent: #0ea5e9; /* Light mode accent */
+    --accent-hover: #0284c7;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.05);
+    --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+}
+
+/* 
+  ==========================================
+  Global Styles & Typography
+  ==========================================
+*/
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* RTL Support */
+html[dir="rtl"] body {
+    font-family: 'Cairo', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-main);
+}
+
+p, .text-secondary {
+    color: var(--text-muted) !important;
+}
+
+a {
+    text-decoration: none;
+    color: var(--accent);
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+.text-accent {
+    color: var(--accent) !important;
+}
+
+.bg-soft {
+    background-color: rgba(6, 182, 212, 0.1);
+    color: var(--accent);
+    padding: 0.4rem 0.8rem;
+    font-weight: 600;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.section-bg {
+    background-color: var(--bg-secondary);
+}
+
+/* 
+  ==========================================
+  Preloader
+  ==========================================
+*/
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-main);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;
+}
+
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--glass-border);
+    border-radius: 50%;
+    border-top-color: var(--accent);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 
+  ==========================================
+  Scroll Progress
+  ==========================================
+*/
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), #3b82f6);
+    z-index: 9999;
+    transition: width 0.1s ease;
+}
+
+/* 
+  ==========================================
+  Glassmorphism & Utilities
+  ==========================================
+*/
+.glass-nav {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: var(--transition);
+}
+
+.glass-nav .nav-link {
+    color: var(--text-main);
+    font-weight: 500;
+    position: relative;
+}
+
+.glass-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent);
+    transition: var(--transition);
+    transform: translateX(-50%);
+}
+
+.glass-nav .nav-link:hover::after,
+.glass-nav .nav-link.active::after {
+    width: 100%;
+}
+
+.navbar-brand {
+    color: var(--text-main) !important;
+}
+
+.btn-icon {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.btn-icon:hover {
+    background: var(--glass-bg);
+    color: var(--accent);
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px 0 rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+html[dir="rtl"] .glass-card:hover {
+    transform: translateY(-5px); /* Ensure consistency */
+}
+
+/* Buttons */
+.custom-btn {
+    border-radius: 30px;
+    padding: 0.6rem 1.8rem;
+    font-weight: 600;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #fff !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3);
+}
+
+.btn-outline-light {
+    color: var(--text-main);
+    border-color: var(--glass-border);
+}
+
+.btn-outline-light:hover {
+    background-color: var(--text-main);
+    color: var(--bg-main) !important;
+}
+
+/* 
+  ==========================================
+  Section Title Line
+  ==========================================
+*/
+.section-title .line {
+    width: 60px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-top: 10px;
+    transition: width 0.3s;
+}
+
+.section-title:hover .line {
+    width: 100px;
+}
+
+/* 
+  ==========================================
+  Hero Section
+  ==========================================
+*/
+.hero {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px; /* Offset for navbar */
+}
+
+.bg-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 15% 50%, rgba(6, 182, 212, 0.1), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.1), transparent 25%);
+    z-index: 0;
+    animation: bgPulse 15s ease-in-out infinite alternate;
+}
+
+@keyframes bgPulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+
+
+.hero-shape {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 110%;
+    height: 110%;
+    background: linear-gradient(45deg, var(--accent), #3b82f6);
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(40px);
+    opacity: 0.5;
+    animation: blob 8s infinite alternate;
+}
+
+@keyframes blob {
+    0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+    100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+.hero-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    border: 2px dashed var(--accent);
+    border-radius: 50%;
+    z-index: -1;
+    animation: spinRing 25s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes spinRing {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.floating-icon {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(8px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--accent);
+    box-shadow: var(--card-shadow);
+    z-index: 2;
+    animation: floatIcon 4s ease-in-out infinite alternate;
+}
+
+.icon-1 { top: 5%; left: -5%; animation-delay: 0s; }
+.icon-2 { top: 50%; right: -10%; animation-delay: 1.5s; }
+.icon-3 { bottom: 5%; left: 15%; animation-delay: 3s; }
+
+@keyframes floatIcon {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-15px); }
+}
+
+.profile-img {
+    border: 4px solid var(--glass-border);
+    max-width: 400px;
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    animation: floatImage 6s ease-in-out infinite alternate, morphImage 8s ease-in-out infinite alternate;
+}
+
+@keyframes floatImage {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-20px); }
+}
+
+@keyframes morphImage {
+    0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+    50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+}
+
+/* 
+  ==========================================
+  Skills & Services
+  ==========================================
+*/
+.icon-box {
+    width: 70px;
+    height: 70px;
+    background: rgba(6, 182, 212, 0.1);
+    color: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    transition: var(--transition);
+}
+
+.service-card:hover .icon-box {
+    background: var(--accent);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* 
+  ==========================================
+  Projects
+  ==========================================
+*/
+.project-img-wrapper {
+    overflow: hidden;
+}
+
+.project-img-wrapper img {
+    transition: transform 0.6s ease;
+}
+
+.project-card:hover .project-img-wrapper img {
+    transform: scale(1.1);
+}
+
+.project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-overlay .btn {
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+}
+
+.project-card:hover .project-overlay .btn {
+    transform: translateY(0);
+}
+
+.project-overlay .btn:nth-child(2) {
+    transition-delay: 0.1s;
+}
+
+/* 
+  ==========================================
+  Why Choose Me
+  ==========================================
+*/
+.why-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(6, 182, 212, 0.1);
+    color: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 
+  ==========================================
+  Contact & Forms
+  ==========================================
+*/
+.form-control {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    padding: 0.8rem 1rem;
+    border-radius: 0.5rem;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent);
+    color: var(--text-main);
+    box-shadow: 0 0 0 0.25rem rgba(6, 182, 212, 0.25);
+}
+
+html[dir="rtl"] .form-control {
+    text-align: right;
+}
+
+.whatsapp-btn {
+    background-color: #25D366;
+    border-color: #25D366;
+    color: white !important;
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    border-color: #128C7E;
+}
+
+/* 
+  ==========================================
+  Footer
+  ==========================================
+*/
+.social-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.social-icon:hover {
+    background: var(--accent);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* Light Theme Overrides */
+body.light-theme .form-control {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+body.light-theme .form-control:focus {
+    background-color: #fff;
+}
